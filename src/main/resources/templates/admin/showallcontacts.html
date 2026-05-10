@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show All Contacts</title>
+</head>
+<body>
+    <center>
+        <h1>Show All Contact Forms</h1>
+
+        <h2 style="color: blue;" th:text="${message}"></h2>
+
+        <a href="dashboard">Admin home</a><br><br>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email Address</th>
+                <th>Phone Number</th>
+                <th>Message</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="contact : ${contactForms}">
+                <td th:text="${contact.id}"></td>
+                <td th:text="${contact.name}"></td>
+                <td th:text="${contact.email}"></td>
+                <td th:text="${contact.phone}"></td>
+                <td th:text="${contact.message}"></td>
+                <td>
+                    <a th:href="@{/admin/deleteContact/{id} (id =${contact.id})}">Delete</a>
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+    </center>
+</body>
+</html>

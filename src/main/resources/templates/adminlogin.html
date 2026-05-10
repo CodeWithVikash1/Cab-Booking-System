@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+</head>
+<body>
+
+    <div th:if="${param.error}">
+        <h2>Invalid credentials</h2>
+    </div>
+
+    <div th:if="${logout}">
+        <h2>You have been logged out successfully</h2>
+    </div>
+    <form action="/login" method="post">
+        <input type="text" name="username" placeholder="Enter username"><br>
+        <input type="password" name="password" placeholder="Enter password"><br>
+        <button>login</button>
+    </form>
+</body>
+</html>

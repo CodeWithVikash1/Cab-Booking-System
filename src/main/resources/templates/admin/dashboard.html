@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+</head>
+<body>
+    <h2>Welcome to Admin Panel</h2>
+    <h3 style="color:blue" th:text="${message}"></h3>
+    <a href="showAllContacts">All Contacts</a><br>
+    <a href=showAllBookings>All Bookings</a><br>
+    <a href=addService>Add Service</a><br>
+    <a href="/admin/changeCredentials">Change credentials</a><br>
+    <a href="/logout">Logout</a>
+</body>
+</html>

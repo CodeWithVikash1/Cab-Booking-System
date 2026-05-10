@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Service Form</title>
+
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background: #f4f6f8;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+        }
+
+        .form-container {
+          background: #fff;
+          padding: 25px;
+          width: 400px;
+          border-radius: 10px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .form-container h2 {
+          text-align: center;
+          margin-bottom: 20px;
+        }
+
+        label {
+          font-weight: bold;
+          display: block;
+          margin-top: 10px;
+        }
+
+        input, textarea {
+          width: 100%;
+          padding: 10px;
+          margin-top: 5px;
+          border: 1px solid #ccc;
+          border-radius: 6px;
+          box-sizing: border-box;
+        }
+
+        textarea {
+          resize: none;
+          height: 100px;
+        }
+
+        .btn {
+          margin-top: 15px;
+          width: 100%;
+          padding: 10px;
+          background: #007bff;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          font-size: 16px;
+        }
+
+        .btn:hover {
+          background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Add Service</h2>
+
+    <h3 style="color:blue" th:text="${message}"></h3>
+
+    <form method="post" action="addService" enctype="multipart/form-data">
+        <!-- Service Image -->
+        <label>Service Image</label>
+        <input type="file" name="image" accept="image/*">
+
+        <!-- Title -->
+        <label>Title</label>
+        <input type="text" name="title" placeholder="Enter service title">
+
+        <!-- Description -->
+        <label>Description</label>
+        <textarea name="description" placeholder="Enter service description"></textarea>
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>

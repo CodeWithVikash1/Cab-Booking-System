@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Table</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .container {
+            width: 95%;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        thead {
+            background: #007bff;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            text-transform: uppercase;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #ddd;
+            transition: 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #f1f1f1;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        /* Message column control */
+        td.message {
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Status styles */
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            color: white;
+            font-size: 12px;
+            height:50px;
+            width:50px;
+            text-decoration:none;
+            background-color:red;
+           }
+
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Booking Details</h2>
+
+    <h3 style="color:blue" th:text="${message}"></h3>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Adults</th>
+            <th>Children</th>
+            <th>Comfort</th>
+            <th>Message</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+         <tr th:each="booking : ${bookingForms}">
+            <td th:text="${booking.id}"></td>
+            <td th:text="${booking.name}"></td>
+            <td th:text="${booking.email}"></td>
+            <td th:text="${booking.source}"></td>
+            <td th:text="${booking.destination}"></td>
+            <td th:text="${booking.date}"></td>
+            <td th:text="${booking.time}"></td>
+            <td th:text="${booking.adult}"></td>
+            <td th:text="${booking.children}"></td>
+            <td th:text="${booking.comfort}"></td>
+            <td class="message" th:text="${booking.message}"></td>
+            <td>
+                <a class="status" th:href="@{/admin/deleteBooking/{id} (id =${booking.id})}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>
